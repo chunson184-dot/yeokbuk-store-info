@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chunson184-dot.github.io/yeokbuk-store-info/sitemap.xml

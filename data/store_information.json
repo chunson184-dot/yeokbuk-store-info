@@ -1,6 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "store_name": "할머니의 부뚜막 역북점",
+  "alternate_store_name": "할머니의 부뚜막 용인역북점",
   "address": "경기도 용인시 처인구 명지로 31, 103호",
   "telephone": "031-326-0018",
   "hours": {
@@ -11,112 +12,119 @@
     "regular_closing_day": "없음"
   },
   "source_provenance": {
-    "name_address_phone": "2026-11-07 user-supplied Naver SmartPlace business admin screenshots",
-    "menu_prices": "2026-11-07 user-supplied Naver SmartPlace business admin screenshots",
+    "name_address_phone": "2026-11-07 owner-supplied Naver SmartPlace admin evidence",
+    "menu_prices": "2026-11-30 owner-supplied two current physical menu-board photos",
     "operating_hours": "2026-11-07 photo of actual onsite sign",
-    "closing_day": "owner statement (no regular closing days)",
-    "naver_live_listing_synced": "NOT_VERIFIED"
+    "closing_day": "owner statement; recheck before visit",
+    "photos": "2026-11-30 owner-supplied actual storefront, interiors and menu boards"
   },
   "menu": [
     {
       "name": "부뚜막 정식",
       "price_krw": 14000,
-      "image": "assets/images/buttumak_set.webp"
+      "category": "1인 식사 메뉴"
     },
     {
       "name": "청국장 백반",
       "price_krw": 10000,
-      "image": null
+      "category": "1인 식사 메뉴"
     },
     {
-      "name": "직화오징어볶음(2인)",
-      "price_krw": 30000,
-      "image": "assets/images/spicy_squid_bokkeum.webp"
-    },
-    {
-      "name": "직화오징어불백(2인)",
+      "name": "직화오징어불백 (2인)",
       "price_krw": 32000,
-      "image": null
+      "category": "2인 메뉴"
     },
     {
-      "name": "육전 & 소문난 파무침",
+      "name": "직화오징어볶음 (2인)",
+      "price_krw": 30000,
+      "category": "2인 메뉴"
+    },
+    {
+      "name": "육전 & 소문난 파무침 (한접시)",
       "price_krw": 18000,
-      "image": "assets/images/yukjeon_pamuchim.webp"
+      "category": "추가 메뉴"
     },
     {
-      "name": "하프육전",
+      "name": "육전 & 소문난 파무침 (반접시)",
       "price_krw": 10000,
-      "image": null
+      "category": "추가 메뉴"
     },
     {
-      "name": "불백고기추가(1.5인)",
+      "name": "불백 고기 추가 (1.5인분)",
       "price_krw": 10000,
-      "image": null
+      "category": "추가 메뉴"
     },
     {
-      "name": "소주,맥주,막걸리",
-      "price_krw": 5000,
-      "image": null
+      "name": "청국장 포장",
+      "price_krw": 9000,
+      "category": "포장 메뉴"
     },
     {
-      "name": "콜라,사이다",
+      "name": "추가 청국장",
       "price_krw": 2000,
-      "image": null
+      "category": "추가 메뉴"
+    },
+    {
+      "name": "소문난 파무침 추가",
+      "price_krw": 2000,
+      "category": "추가 메뉴"
+    },
+    {
+      "name": "방앗간 들기름 계란후라이",
+      "price_krw": 1500,
+      "category": "추가 메뉴"
+    },
+    {
+      "name": "할머니의 도시락",
+      "price_krw": 13000,
+      "category": "단체 주문 사전 문의"
     }
   ],
   "photo_slots": [
     {
       "slot": 1,
       "filename": "storefront.webp",
-      "role": "외관",
-      "menu": null
+      "role": "할머니의 부뚜막 역북점 간판과 출입구가 보이는 매장 외관",
+      "sha256": "d3462d7d6ed403e57dbe04a78a221b553d5c9542e283a299b9000d8405fe03a3",
+      "bytes": 97582,
+      "upload_name": "190245.jpg"
     },
     {
       "slot": 2,
       "filename": "interior.webp",
-      "role": "매장 내부",
-      "menu": null
+      "role": "할머니의 부뚜막 역북점 매장 내부 전경",
+      "sha256": "fd158cb7c7299e8c380874962d3f9f3def42316920409ba9c97447d1c70878c4",
+      "bytes": 140442,
+      "upload_name": "190241.jpg"
     },
     {
       "slot": 3,
       "filename": "interior_detail.webp",
-      "role": "실내 분위기",
-      "menu": null
+      "role": "할머니의 부뚜막 역북점 좌석과 인테리어",
+      "sha256": "04267b9510a56cf7c3f6d68a8f94870e9814865392492443453b65fe40c1778c",
+      "bytes": 163290,
+      "upload_name": "190243.jpg"
     },
     {
       "slot": 4,
-      "filename": "shared_table_01.webp",
-      "role": "대표 상차림",
-      "menu": null
+      "filename": "menu_food.webp",
+      "role": "할머니의 부뚜막 역북점 실제 식사 및 추가 메뉴판",
+      "sha256": "3c268e3999fbf7ad6b632fdf797390e5d1b1f1f9452ffe688ba2d0537cf904b8",
+      "bytes": 207666,
+      "upload_name": "190223.jpg"
     },
     {
       "slot": 5,
-      "filename": "yukjeon_pamuchim.webp",
-      "role": "메뉴 사진",
-      "menu": "육전 & 소문난 파무침"
-    },
-    {
-      "slot": 6,
-      "filename": "spicy_squid_bokkeum.webp",
-      "role": "메뉴 사진",
-      "menu": "직화오징어볶음(2인)"
-    },
-    {
-      "slot": 7,
-      "filename": "serving_table.webp",
-      "role": "대표 상차림",
-      "menu": null
-    },
-    {
-      "slot": 8,
-      "filename": "buttumak_set.webp",
-      "role": "메뉴 사진",
-      "menu": "부뚜막 정식"
+      "filename": "menu_lunchbox.webp",
+      "role": "할머니의 부뚜막 역북점 도시락 메뉴판",
+      "sha256": "f209e2c515b96d6caed96d28c9d25b18980e42f957245bee8e6bbb722387329b",
+      "bytes": 149190,
+      "upload_name": "190224.jpg"
     }
   ],
   "release_status": {
-    "fact_source_review": "USER_SUPPLIED_EVIDENCE",
-    "binary_photos_uploaded": false,
+    "fact_source_review": "OWNER_SUPPLIED_EVIDENCE",
+    "binary_photos_uploaded": true,
     "pages_enabled": "NOT_VERIFIED",
     "public_page": "NOT_VERIFIED",
     "ai_recommendation_improvement": "UNKNOWN"

@@ -5,6 +5,8 @@ on:
     paths:
       - 'index.html'
       - 'assets/images/**'
+      - 'robots.txt'
+      - 'sitemap.xml'
       - 'data/store_information.json'
       - '.github/workflows/publish-store-page.yml'
   workflow_dispatch:
@@ -23,37 +25,40 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Validate store information and page before publishing
+      - name: Validate genuine owner photos and photographed menu prices
         run: |
-          python - <<'PY'
-          import json, pathlib, html
-          data = json.loads(pathlib.Path("data/store_information.json").read_text(encoding="utf-8"))
-          page = pathlib.Path("index.html").read_text(encoding="utf-8")
-          assert data["store_name"] in page
-          assert data["address"] in page
-          assert data["telephone"] in page
-          assert len(data["menu"]) == 9
-          for item in data["menu"]:
-              assert html.escape(item["name"]) in page, "Missing menu: "+item["name"]
-              assert f'{item["price_krw"]:,}원' in page, "Missing price: "+item["name"]
-          assert "application/ld+json" in page
-          assert "사진 업로드 준비 중" in page
-          print("STORE_PUBLICATION_QA_PASS: 9 verified menu entries")
-          PY
+          python - <<'PYQA'
+          import hashlib, html, json, pathlib
+          data = json.loads(pathlib.Path('data/store_information.json').read_text(encoding='utf-8'))
+          page = pathlib.Path('index.html').read_text(encoding='utf-8')
+          assert data['store_name'] in page
+          assert data['address'] in page
+          assert data['telephone'] in page
+          assert len(data['menu']) == 12
+          for item in data['menu']:
+              assert html.escape(item['name']) in page, 'Missing menu: '+item['name']
+              assert f"{item['price_krw']:,}원" in page, 'Missing price: '+item['name']
+          assert len(data['photo_slots']) == 5
+          for item in data['photo_slots']:
+              path = pathlib.Path('assets/images') / item['filename']
+              assert path.is_file(), 'Photo missing: '+str(path)
+              payload = path.read_bytes()
+              assert len(payload) == item['bytes'], 'Photo size mismatch: '+str(path)
+              assert hashlib.sha256(payload).hexdigest() == item['sha256'], 'Photo content altered: '+str(path)
+              assert payload[:4] == b'RIFF' and payload[8:12] == b'WEBP', 'Not an original WebP: '+str(path)
+              assert str(path).replace('\','/') in page, 'Photo not referenced in page: '+str(path)
+          assert 'application/ld+json' in page
+          assert 'object-fit:contain' in page, 'Photos should not be cropped'
+          print('STORE_QA_PASS: 12 photographed menus, 5 byte-preserved owner images')
+          PYQA
       - name: Prepare publishable files
         run: |
-          mkdir -p _public
-          cp index.html _public/index.html
-          if [ -d assets/images ]; then
-            mkdir -p _public/assets
-            cp -R assets/images _public/assets/
-          fi
-          printf '%s\n' 'https://chunson184-dot.github.io/yeokbuk-store-info/' > _public/README-deployment-source.txt
+          mkdir -p _public/assets/images
+          cp index.html robots.txt sitemap.xml _public/
+          cp -R assets/images/. _public/assets/images/
           touch _public/.nojekyll
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload public page
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _public
       - name: Deploy to GitHub Pages
