@@ -7,6 +7,7 @@ on:
       - 'assets/images/**'
       - 'robots.txt'
       - 'sitemap.xml'
+      - '3d598c12782f06aa552562f9842ab414aa181a91.txt'
       - 'data/store_information.json'
       - '.github/workflows/publish-store-page.yml'
   workflow_dispatch:
@@ -54,7 +55,7 @@ jobs:
       - name: Prepare publishable files
         run: |
           mkdir -p _public/assets/images
-          cp index.html robots.txt sitemap.xml _public/
+          cp index.html robots.txt sitemap.xml 3d598c12782f06aa552562f9842ab414aa181a91.txt _public/
           cp -R assets/images/. _public/assets/images/
           touch _public/.nojekyll
       - uses: actions/configure-pages@v5
