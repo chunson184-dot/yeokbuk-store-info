@@ -32,11 +32,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Audit real hosted page, host-root robots, sitemap, all original photos and IndexNow key
         run: |
-          python scripts/discovery_gate.py --mode live --report discovery-audit.json || echo 'Discovery not proven; check report artifact'
+          python scripts/discovery_gate.py --mode live --report discovery-audit.json
       - name: Notify Bing IndexNow only after successful Pages publication
         if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' }}
         run: |
-          python scripts/indexnow_notify.py --report discovery-audit.json --out indexnow-result.json || echo 'IndexNow not confirmed; inspect evidence artifact'
+          python scripts/indexnow_notify.py --report discovery-audit.json --out indexnow-result.json
       - name: Print evidence to job summary
         if: always()
         run: |
