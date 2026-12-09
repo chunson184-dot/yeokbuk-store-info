@@ -1,0 +1,65 @@
+name: ONLY ONE discoverability and IndexNow evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/discovery_gate.py'
+      - 'scripts/indexnow_notify.py'
+      - 'tests/test_discovery_gate.py'
+      - '.github/workflows/only-one-discovery.yml'
+  workflow_run:
+    workflows: ["Publish Yeokbuk restaurant public page"]
+    types: [completed]
+  schedule:
+    - cron: '42 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run offline contract tests (no AI API, no images changed)
+        run: python -m unittest discover -s tests -v
+      - name: Audit real hosted page, host-root robots, sitemap, all original photos and IndexNow key
+        run: |
+          python scripts/discovery_gate.py --mode live --report discovery-audit.json || echo 'Discovery not proven; check report artifact'
+      - name: Notify Bing IndexNow only after successful Pages publication
+        if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' }}
+        run: |
+          python scripts/indexnow_notify.py --report discovery-audit.json --out indexnow-result.json || echo 'IndexNow not confirmed; inspect evidence artifact'
+      - name: Print evidence to job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          lines=['## ONLY ONE Stage 1: Discoverability','']
+          for name in ('discovery-audit.json','indexnow-result.json'):
+              p=pathlib.Path(name)
+              if p.exists():
+                  d=json.loads(p.read_text())
+                  lines.append(f'- {name}: **{d.get("verdict",d.get("status","UNKNOWN"))}**')
+                  if name.startswith('discovery') and d.get('online'):
+                      lines.extend(f'  - {k}: {v.get("status","UNKNOWN")}' for k,v in d['online']['checks'].items())
+          lines.extend(['','**No claim of Google/Bing indexing, OAI bot visit or AI recommendation ranking.**'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('\n'.join(lines)+'\n')
+          PY
+      - name: Archive immutable evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: only-one-discovery-evidence
+          path: |
+            discovery-audit.json
+            indexnow-result.json
+          retention-days: 90
+          if-no-files-found: warn
