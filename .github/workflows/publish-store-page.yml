@@ -9,6 +9,7 @@ on:
       - 'sitemap.xml'
       - '3d598c12782f06aa552562f9842ab414aa181a91.txt'
       - 'data/store_information.json'
+      - 'data/owner_menu_photos_v7.json'
       - '.github/workflows/publish-store-page.yml'
   workflow_dispatch:
 permissions:
