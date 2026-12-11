@@ -1,0 +1,61 @@
+name: ONLY ONE v7 genuine menu photo release QA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'assets/images/menu_*.webp'
+      - 'data/owner_menu_photos_v7.json'
+      - 'test_only_one_real_menu_v7.py'
+      - 'scripts/discovery_gate.py'
+      - '.github/workflows/only-one-real-menu-v7.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/images/menu_*.webp'
+      - 'data/owner_menu_photos_v7.json'
+      - 'test_only_one_real_menu_v7.py'
+      - 'scripts/discovery_gate.py'
+      - '.github/workflows/only-one-real-menu-v7.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-owner-image-bytes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify six untouched original photo hashes, SEO, menu prices and GSC
+        run: python -m unittest -v test_only_one_real_menu_v7.py
+      - name: Regression check existing discoverability contracts
+        run: python -m unittest discover -s tests -v
+      - name: Audit actual source files offline (indexing and AI rank NOT measured)
+        run: python scripts/discovery_gate.py --mode offline --report v7-discovery-offline.json || test "$?" -eq 3
+      - name: Audit summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          path=pathlib.Path('v7-discovery-offline.json')
+          result=json.loads(path.read_text()) if path.exists() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## ONLY ONE v7 — actual owner photos\n\n')
+              f.write('- Menu images: **6**, SHA256 checked against original owner uploads\n')
+              f.write('- Old menu-board images: **retained as files, removed from visible HTML**\n')
+              f.write('- GSC/canonical and existing restaurant images: **guarded**\n')
+              f.write('- Offline discovery check: **'+str(result.get('offline',{}).get('status','UNKNOWN'))+'**\n')
+              f.write('- AI displayed photo correctness or recommendation improvement: **UNKNOWN**\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: only-one-v7-verified-owner-menu-photos
+          path: v7-discovery-offline.json
+          retention-days: 90
+          if-no-files-found: warn
