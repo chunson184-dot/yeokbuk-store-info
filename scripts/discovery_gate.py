@@ -79,7 +79,7 @@ def menu_items(schema):
     return items
 
 
-def inspect_markup(content, data, canonical=CANONICAL):
+def inspect_markup(content, data, canonical=CANONICAL, owner_dish_images=None):
     warnings = []
     page = parse_page(content)
     if not page.title or data['store_name'] not in page.title:
@@ -105,7 +105,12 @@ def inspect_markup(content, data, canonical=CANONICAL):
         warnings.append('RESTAURANT_SCHEMA_INVALID')
     for item in data['photo_slots']:
         path = 'assets/images/'+item['filename']
-        if path not in page.images: warnings.append('IMAGE_REFERENCE_MISSING_'+item['filename'])
+        if item['filename'] in ('menu_food.webp', 'menu_lunchbox.webp'):
+            if path in page.images: warnings.append('ARCHIVED_MENU_BOARD_STILL_VISIBLE_'+item['filename'])
+        elif path not in page.images:
+            warnings.append('IMAGE_REFERENCE_MISSING_'+item['filename'])
+    for path in owner_dish_images or []:
+        if path not in page.images: warnings.append('OWNER_MENU_IMAGE_REFERENCE_MISSING_'+path)
     return {'status': 'PASS' if not warnings else 'FAIL', 'checks': warnings, 'title': page.title,
             'canonical': page.canonical, 'schema_menu_count': len(data.get('menu', [])),
             'image_count': len(page.images)}
@@ -115,7 +120,9 @@ def audit_local(repo=ROOT):
     try:
         page = (repo/'index.html').read_text(encoding='utf-8')
         facts = json.loads((repo/'data/store_information.json').read_text(encoding='utf-8'))
-        result = inspect_markup(page, facts)
+        owner_manifest = repo/'data/owner_menu_photos_v7.json'
+        owner_rows = json.loads(owner_manifest.read_text(encoding='utf-8'))['items'] if owner_manifest.is_file() else []
+        result = inspect_markup(page, facts, owner_dish_images=[r['public_path'] for r in owner_rows])
         errors = result['checks'][:]
         if len(facts['photo_slots']) != 5 or len(facts['menu']) != 12:
             errors.append('UNEXPECTED_APPROVED_MENU_PHOTO_COUNT')
@@ -125,6 +132,17 @@ def audit_local(repo=ROOT):
             blob = p.read_bytes()
             if len(blob) != item['bytes'] or hashlib.sha256(blob).hexdigest() != item['sha256']:
                 errors.append('ALTERED_ORIGINAL_'+item['filename'])
+        if owner_manifest.is_file():
+            if len(owner_rows) != 6: errors.append('OWNER_DISH_PHOTO_COUNT_NOT_SIX')
+            for item in owner_rows:
+                path = repo/item['public_path']
+                if not path.is_file():
+                    errors.append('MISSING_OWNER_DISH_'+item['public_path'])
+                    continue
+                blob = path.read_bytes()
+                if (len(blob) != item['bytes']
+                    or hashlib.sha256(blob).hexdigest() != item['sha256']):
+                    errors.append('ALTERED_OWNER_DISH_'+item['public_path'])
         sitemap = ET.fromstring((repo/'sitemap.xml').read_text(encoding='utf-8'))
         urls = [n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         if urls != [CANONICAL]: errors.append('SITEMAP_URL_MISMATCH')
@@ -187,7 +205,12 @@ def audit_live(repo=ROOT):
     if page:
         content_type=next((v for k,v in page['headers'].items() if k.lower()=='content-type'),'')
         header_robots=next((v for k,v in page['headers'].items() if k.lower()=='x-robots-tag'),'')
-        result=inspect_markup(page['body'].decode('utf8','replace'), json.loads((repo/'data/store_information.json').read_text(encoding='utf8')))
+        owner_manifest=repo/'data/owner_menu_photos_v7.json'
+        owner_rows=json.loads(owner_manifest.read_text(encoding='utf8'))['items'] if owner_manifest.is_file() else []
+        result=inspect_markup(
+            page['body'].decode('utf8','replace'),
+            json.loads((repo/'data/store_information.json').read_text(encoding='utf8')),
+            owner_dish_images=[r['public_path'] for r in owner_rows])
         results['public_page'].update({'status':'PASS' if page['code']==200 and 'text/html' in content_type and result['status']=='PASS' and not re.search(r'\b(noindex|none)\b',header_robots,re.I) else 'FAIL', 'markup':result,'x_robots_noindex':bool(re.search(r'\b(noindex|none)\b',header_robots,re.I))})
     origin=urlsplit(CANONICAL)
     robots_url=f'{origin.scheme}://{origin.netloc}/robots.txt'
@@ -205,7 +228,11 @@ def audit_live(repo=ROOT):
         results['sitemap'].update({'status':'PASS' if sitemap['code']==200 and urls==[CANONICAL] else 'FAIL','canonical_in_sitemap':CANONICAL in urls})
     facts=json.loads((repo/'data/store_information.json').read_text(encoding='utf8'))
     results['images']={'status':'PASS','checked':[]}
-    for item in facts['photo_slots']:
+    photo_checks=list(facts['photo_slots'])
+    for row in owner_rows:
+        photo_checks.append({'filename':row['public_path'].removeprefix('assets/images/'),
+                             'bytes':row['bytes'], 'sha256':row['sha256']})
+    for item in photo_checks:
         url=CANONICAL+'assets/images/'+item['filename']
         photo=stage('_image_tmp',url,max_bytes=500_000)
         results.pop('_image_tmp',None)
