@@ -1,0 +1,75 @@
+{
+  "schema_version": "7.0",
+  "site": "https://chunson184-dot.github.io/yeokbuk-store-info/",
+  "store": "할머니의 부뚜막 역북점",
+  "primary_question": "역북동 맛집 추천해줘",
+  "source": "OWNER_PROVIDED_MENU_PHOTOS_IN_CHAT_2026-12-11",
+  "original_bytes_preserved": true,
+  "source_file_extension_note": "Original uploaded .jpg filenames contained WebP RIFF bytes; renamed public files .webp without changing bytes.",
+  "old_menu_board_images_hidden_in_ui_but_preserved": true,
+  "instagram_handle": "grandmabuttumak_yeokbuk",
+  "search_indexed": "UNKNOWN",
+  "ai_card_photo_corrected": "UNKNOWN",
+  "items": [
+    {
+      "order": 1,
+      "menu_name": "부뚜막정식",
+      "price_krw": 14000,
+      "source_upload": "196521.jpg",
+      "public_path": "assets/images/menu_buttumak_set.webp",
+      "bytes": 138064,
+      "sha256": "ad029bae06d483b36dcd2d352d0596f704b5b308b0d07b368a65461d567fcd28",
+      "git_blob_sha1": "90ee488899a677ebb8282efdf35e20ae5abb608f"
+    },
+    {
+      "order": 2,
+      "menu_name": "오징어볶음",
+      "price_krw": 30000,
+      "source_upload": "196527.jpg",
+      "public_path": "assets/images/menu_squid_stirfry.webp",
+      "bytes": 124344,
+      "sha256": "8bca578dc34e41a6d055d926617815cc9fda89134b2579a9bccc5a92f3c94549",
+      "git_blob_sha1": "12c7df1452b3566eb4e1360039c911306af4378c"
+    },
+    {
+      "order": 3,
+      "menu_name": "오징어불백",
+      "price_krw": 32000,
+      "source_upload": "196537.jpg",
+      "public_path": "assets/images/menu_squid_bulbaek.webp",
+      "bytes": 122262,
+      "sha256": "04b5c9b47d911f7872f32c66096be5b598f73130fe368bfeb132e06a74fe56bb",
+      "git_blob_sha1": "0e04fe6e34e267f3b187283a9d2db0080f593c7c"
+    },
+    {
+      "order": 4,
+      "menu_name": "육전과 소문난파무침",
+      "price_krw": 18000,
+      "source_upload": "196531.jpg",
+      "public_path": "assets/images/menu_yukjeon_parmushim.webp",
+      "bytes": 88354,
+      "sha256": "7254228da6da56956416d60d679aa616e0c8fe98608ab93e2530a016f31a7454",
+      "git_blob_sha1": "f5126f476c4e0064883ab5d913160bd6f3e9272e"
+    },
+    {
+      "order": 5,
+      "menu_name": "할머니의 도시락",
+      "price_krw": 13000,
+      "source_upload": "196535.jpg",
+      "public_path": "assets/images/menu_grandma_lunchbox.webp",
+      "bytes": 87040,
+      "sha256": "25ade1e2918a6637ce33a34689a130a95ccd45572447f8d8da0ae1d402ed1891",
+      "git_blob_sha1": "287d3fc57aef041c48634fd647ec260d452a1d75"
+    },
+    {
+      "order": 6,
+      "menu_name": "청국장백반",
+      "price_krw": 10000,
+      "source_upload": "196525.jpg",
+      "public_path": "assets/images/menu_cheonggukjang_baekban.webp",
+      "bytes": 149972,
+      "sha256": "38a53e8997f8e21356e153aff6c421665b77a7318aa040f451ba4f9815e5dde8",
+      "git_blob_sha1": "27cc0a79babeb08afb42de1b8696c100ffa2107a"
+    }
+  ]
+}

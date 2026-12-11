@@ -47,11 +47,16 @@ jobs:
               assert len(payload) == item['bytes'], 'Photo size mismatch: '+str(path)
               assert hashlib.sha256(payload).hexdigest() == item['sha256'], 'Photo content altered: '+str(path)
               assert payload[:4] == b'RIFF' and payload[8:12] == b'WEBP', 'Not an original WebP: '+str(path)
-              assert path.as_posix() in page, 'Photo not referenced in page: '+str(path)
+              if item['filename'] in ('menu_food.webp', 'menu_lunchbox.webp'):
+                  assert f'src="{path.as_posix()}"' not in page, 'Archived menu board still visible: '+str(path)
+              else:
+                  assert f'src="{path.as_posix()}"' in page, 'Photo not referenced in page: '+str(path)
           assert 'application/ld+json' in page
           assert 'object-fit:contain' in page, 'Photos should not be cropped'
-          print('STORE_QA_PASS: 12 photographed menus, 5 byte-preserved owner images')
+          print('STORE_QA_PASS: 12 existing menu descriptions, 3 visible store photos and 2 preserved archived board originals')
           PYQA
+      - name: Validate six new menu photos, Instagram links and exact photo bytes
+        run: python -m unittest -v test_only_one_real_menu_v7.py
       - name: Prepare publishable files
         run: |
           mkdir -p _public/assets/images
