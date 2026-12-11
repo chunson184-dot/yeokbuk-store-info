@@ -201,12 +201,12 @@ def audit_live(repo=ROOT):
         except (URLError, OSError, ValueError, TimeoutError) as exc:
             results[name]={'status':'HOLD','reason':'NETWORK_OR_REDIRECT_'+type(exc).__name__}
             return None
+    owner_manifest=repo/'data/owner_menu_photos_v7.json'
+    owner_rows=json.loads(owner_manifest.read_text(encoding='utf8'))['items'] if owner_manifest.is_file() else []
     page = stage('public_page',CANONICAL)
     if page:
         content_type=next((v for k,v in page['headers'].items() if k.lower()=='content-type'),'')
         header_robots=next((v for k,v in page['headers'].items() if k.lower()=='x-robots-tag'),'')
-        owner_manifest=repo/'data/owner_menu_photos_v7.json'
-        owner_rows=json.loads(owner_manifest.read_text(encoding='utf8'))['items'] if owner_manifest.is_file() else []
         result=inspect_markup(
             page['body'].decode('utf8','replace'),
             json.loads((repo/'data/store_information.json').read_text(encoding='utf8')),
