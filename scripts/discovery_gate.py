@@ -234,12 +234,14 @@ def audit_live(repo=ROOT):
                              'bytes':row['bytes'], 'sha256':row['sha256']})
     for item in photo_checks:
         url=CANONICAL+'assets/images/'+item['filename']
-        photo=stage('_image_tmp',url,max_bytes=500_000)
-        results.pop('_image_tmp',None)
+        photo=stage('_image_tmp',url,max_bytes=max(500_000,item['bytes']+1))
+        detail=results.pop('_image_tmp',{})
         sha=hashlib.sha256(photo['body']).hexdigest() if photo and photo['code']==200 else None
         valid=bool(photo and photo['code']==200 and sha==item['sha256'] and len(photo['body'])==item['bytes'])
-        results['images']['checked'].append({'name':item['filename'],'bytes_preserved':valid})
-        if not valid: results['images']['status']='HOLD' if not photo else 'FAIL'
+        results['images']['checked'].append({'name':item['filename'],'bytes_preserved':valid,'expected_bytes':item['bytes'],'actual_bytes':len(photo['body']) if photo else None,'actual_sha256':sha,**detail})
+        if not valid:
+            if photo: results['images']['status']='FAIL'
+            elif results['images']['status']!='FAIL': results['images']['status']='HOLD'
     key_files=[p for p in repo.glob('*.txt') if re.fullmatch('[A-Za-z0-9-]{8,128}',p.stem)]
     if len(key_files)==1:
         keyurl=CANONICAL+key_files[0].name
