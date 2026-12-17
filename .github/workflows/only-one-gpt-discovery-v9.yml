@@ -1,0 +1,39 @@
+name: ONLY ONE GPT discovery V9
+on:
+  workflow_dispatch:
+  push:
+    branches: ['only-one/gpt-discovery-v9']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/discovery_gate.py --mode live --report discovery-v9.json
+      - name: Record independent GPT verification gates
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('discovery-v9.json')
+          d=json.loads(p.read_text()) if p.exists() else {}
+          checks=(d.get('online') or {}).get('checks',{})
+          result={'technical_discovery':d.get('verdict','UNKNOWN'),'checks':checks,'indexnow_submission':'NOT_RUN','actual_oai_visit':'UNKNOWN','official_link_in_answer':'UNMEASURED','website_in_place_card':'UNMEASURED','correct_place_photos':'UNMEASURED','question':'역북동 맛집 추천해줘'}
+          pathlib.Path('gpt-verification-v9.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpt-discovery-v9
+          path: |
+            discovery-v9.json
+            gpt-verification-v9.json
