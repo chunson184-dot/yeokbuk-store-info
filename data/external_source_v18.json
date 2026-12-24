@@ -1,0 +1,293 @@
+{
+  "version": 18,
+  "source_blob": "25c86e3da47a652abfc722fe8e503e127451ce68",
+  "store": {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "https://chunson184-dot.github.io/yeokbuk-store-info/#restaurant",
+    "name": "할머니의 부뚜막 역북점",
+    "alternateName": "할머니의 부뚜막 용인역북점",
+    "description": "용인 역북동 명지로 31의 한식당. 2024 블루리본서베이 선정 브랜드로 품질 좋은 신동진 쌀과 국내산 고춧가루를 사용합니다. 혼밥과 점심 백반, 가족 외식 메뉴, 3시간 무료주차, 밥·반찬 리필, 지역화폐 사용이 가능합니다.",
+    "servesCuisine": "한식",
+    "telephone": "+82-31-326-0018",
+    "url": "https://chunson184-dot.github.io/yeokbuk-store-info/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "명지로 31, 103호",
+      "addressLocality": "용인시 처인구",
+      "addressRegion": "경기도",
+      "addressCountry": "KR"
+    },
+    "image": [
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_buttumak_set.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_squid_stirfry.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_squid_bulbaek.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_yukjeon_parmushim.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_grandma_lunchbox.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_cheonggukjang_baekban.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/storefront.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/interior.webp",
+      "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/interior_detail.webp"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "15:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "17:00",
+        "closes": "21:00"
+      }
+    ],
+    "hasMenu": {
+      "@type": "Menu",
+      "name": "역북점 실제 메뉴",
+      "hasMenuSection": [
+        {
+          "@type": "MenuSection",
+          "name": "식사 메뉴",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "부뚜막 정식",
+              "offers": {
+                "@type": "Offer",
+                "price": 14000,
+                "priceCurrency": "KRW"
+              },
+              "image": "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_buttumak_set.webp"
+            },
+            {
+              "@type": "MenuItem",
+              "name": "청국장 백반",
+              "offers": {
+                "@type": "Offer",
+                "price": 10000,
+                "priceCurrency": "KRW"
+              },
+              "image": "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_cheonggukjang_baekban.webp"
+            },
+            {
+              "@type": "MenuItem",
+              "name": "직화오징어불백 (2인)",
+              "offers": {
+                "@type": "Offer",
+                "price": 32000,
+                "priceCurrency": "KRW"
+              },
+              "image": "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_squid_bulbaek.webp"
+            },
+            {
+              "@type": "MenuItem",
+              "name": "직화오징어볶음 (2인)",
+              "offers": {
+                "@type": "Offer",
+                "price": 30000,
+                "priceCurrency": "KRW"
+              },
+              "image": "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_squid_stirfry.webp"
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "추가 메뉴",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "육전 & 소문난 파무침 (한접시)",
+              "offers": {
+                "@type": "Offer",
+                "price": 18000,
+                "priceCurrency": "KRW"
+              },
+              "image": "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_yukjeon_parmushim.webp"
+            },
+            {
+              "@type": "MenuItem",
+              "name": "육전 & 소문난 파무침 (반접시)",
+              "offers": {
+                "@type": "Offer",
+                "price": 10000,
+                "priceCurrency": "KRW"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "불백 고기 추가 (1.5인분)",
+              "offers": {
+                "@type": "Offer",
+                "price": 10000,
+                "priceCurrency": "KRW"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "청국장 포장",
+              "offers": {
+                "@type": "Offer",
+                "price": 9000,
+                "priceCurrency": "KRW"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "추가 청국장",
+              "offers": {
+                "@type": "Offer",
+                "price": 2000,
+                "priceCurrency": "KRW"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "소문난 파무침 추가",
+              "offers": {
+                "@type": "Offer",
+                "price": 2000,
+                "priceCurrency": "KRW"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "방앗간 들기름 계란후라이",
+              "offers": {
+                "@type": "Offer",
+                "price": 1500,
+                "priceCurrency": "KRW"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "도시락",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "할머니의 도시락",
+              "offers": {
+                "@type": "Offer",
+                "price": 13000,
+                "priceCurrency": "KRW"
+              },
+              "image": "https://chunson184-dot.github.io/yeokbuk-store-info/assets/images/menu_grandma_lunchbox.webp"
+            }
+          ]
+        }
+      ],
+      "url": "https://chunson184-dot.github.io/yeokbuk-store-info/#menu"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://chunson184-dot.github.io/yeokbuk-store-info/",
+      "url": "https://chunson184-dot.github.io/yeokbuk-store-info/",
+      "name": "할머니의 부뚜막 역북점 공식 매장 안내",
+      "inLanguage": "ko-KR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/grandmabuttumak_yeokbuk/",
+      "https://naver.me/5YS2PoGa"
+    ]
+  },
+  "external": {
+    "siksin": {
+      "url": "https://www.siksinhot.com/P/1842666",
+      "status": "OWNER_UPDATE_REQUIRED",
+      "observed_missing": [
+        "description",
+        "menu",
+        "image",
+        "telephone",
+        "website"
+      ],
+      "evidence": "AI-Eong report 2026-12-24; not independently rechecked"
+    },
+    "naver": {
+      "url": "https://naver.me/5YS2PoGa",
+      "status": "LINK_PRESENT_IN_SOURCE"
+    },
+    "naejari": {
+      "status": "UNKNOWN"
+    },
+    "polle": {
+      "status": "UNKNOWN"
+    }
+  },
+  "baseline": {
+    "provider": "Gemini",
+    "date": "2026-12-24",
+    "login": false,
+    "source": "AI-Eong supplied report; screenshots not independently verified",
+    "questions": [
+      {
+        "question": "역북동 맛집 추천해줘",
+        "mentioned": false,
+        "rank": null,
+        "official_link": false,
+        "naver_link": false
+      },
+      {
+        "question": "역북동 한식 맛집 추천해줘",
+        "mentioned": false,
+        "rank": null,
+        "official_link": false,
+        "naver_link": false
+      },
+      {
+        "question": "명지대 근처 점심 맛집 추천해줘",
+        "mentioned": false,
+        "rank": null,
+        "official_link": false,
+        "naver_link": false
+      },
+      {
+        "question": "역북동 주차 편한 한식당 추천해줘",
+        "mentioned": false,
+        "rank": null,
+        "official_link": false,
+        "naver_link": false
+      },
+      {
+        "question": "역북동 혼밥 맛집 추천해줘",
+        "mentioned": false,
+        "rank": null,
+        "official_link": false,
+        "naver_link": false
+      },
+      {
+        "question": "역북동 가족 외식 맛집 추천해줘",
+        "mentioned": false,
+        "rank": null,
+        "official_link": false,
+        "naver_link": false
+      }
+    ],
+    "siksin_cited": 5
+  },
+  "policy": {
+    "external_write": false,
+    "paid_ads": false,
+    "unverified_claims": false
+  }
+}
