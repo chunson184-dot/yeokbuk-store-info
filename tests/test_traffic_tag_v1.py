@@ -18,7 +18,10 @@ class Tests(unittest.TestCase):
         mid="G-TPTFL7XV24"
         self.assertEqual(html.count("ONLY_ONE_TRAFFIC_V1"),1)
         self.assertEqual(html.count("googletagmanager.com/gtag/js"),1)
-        self.assertIn("gtag(\'config\',\'"+mid+"\'",html)
+        self.assertIn("var mid='"+mid+"'",html)
+        self.assertIn("if(read()==='yes')start();",html)
+        self.assertIn("분석 거부",html)
+        self.assertNotIn('<script async src="https://www.googletagmanager.com',html)
         start=html.index("<!-- ONLY_ONE_TRAFFIC_V1 -->")
         end=html.index("</head>",start)
         original=html[:start]+html[end:]
