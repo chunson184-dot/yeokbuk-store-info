@@ -18,6 +18,8 @@ const path=require('node:path');
  await page.evaluate(()=>{const a=document.querySelector('a[href^="tel:"]');a.addEventListener('click',e=>e.preventDefault());a.click();});
  assert.ok(await page.evaluate(()=>window.dataLayer.some(x=>x[0]==='event'&&x[1]==='oo_phone_click')));
  await page.getByRole('button',{name:'분석 거부'}).click();
+ assert.ok(await page.evaluate(()=>window['ga-disable-G-TPTFL7XV24']===true));
+ await page.reload();
  await page.waitForLoadState('load');
  await page.getByRole('button',{name:'분석 동의'}).waitFor();
  assert.equal(await page.locator('script[src*="googletagmanager.com/gtag/js"]').count(),0);
