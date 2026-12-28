@@ -13,3 +13,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_traffic_tag_v1.py -v
+
+      - run: python -m unittest -v test_only_one_real_menu_v7.py
+      - run: python -m unittest discover -s tests -v
