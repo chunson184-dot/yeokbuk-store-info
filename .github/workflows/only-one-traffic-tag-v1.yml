@@ -16,3 +16,7 @@ jobs:
 
       - run: python -m unittest -v test_only_one_real_menu_v7.py
       - run: python -m unittest discover -s tests -v
+
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/traffic_browser.cjs
