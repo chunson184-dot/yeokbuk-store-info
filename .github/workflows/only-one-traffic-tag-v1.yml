@@ -1,0 +1,24 @@
+name: ONLY ONE traffic tag QA
+on:
+  push:
+    branches: [only-one/traffic-tag-v1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_traffic_tag_v1.py -v
+
+      - run: python -m unittest -v test_only_one_real_menu_v7.py
+      - run: python -m unittest discover -s tests -v
+
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/traffic_browser.cjs
+
+      - run: node tests/ga4_live_probe.cjs
