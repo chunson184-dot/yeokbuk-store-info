@@ -1,0 +1,17 @@
+name: Public traffic live QA
+on:
+  push:
+    branches: [only-one/traffic-tag-v1]
+    paths: ['.github/workflows/traffic-live-site-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          curl --fail --location --retry 3 --max-time 30 -o /tmp/live.html https://chunson184-dot.github.io/yeokbuk-store-info/
+          grep -F 'G-TPTFL7XV24' /tmp/live.html >/dev/null
+          grep -F 'ONLY_ONE_TRAFFIC_V1' /tmp/live.html >/dev/null
+          grep -F '분석 동의' /tmp/live.html >/dev/null
+          echo 'Public HTTP and analytics markup verified'
