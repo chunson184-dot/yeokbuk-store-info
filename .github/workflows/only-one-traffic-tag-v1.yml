@@ -20,3 +20,5 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/traffic_browser.cjs
+
+      - run: node tests/ga4_live_probe.cjs
