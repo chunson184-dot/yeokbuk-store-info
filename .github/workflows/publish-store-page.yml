@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'only-one-collector.js'
       - 'assets/images/**'
       - 'robots.txt'
       - 'sitemap.xml'
@@ -61,7 +62,7 @@ jobs:
       - name: Prepare publishable files
         run: |
           mkdir -p _public/assets/images
-          cp index.html robots.txt sitemap.xml 3d598c12782f06aa552562f9842ab414aa181a91.txt _public/
+          cp index.html only-one-collector.js robots.txt sitemap.xml 3d598c12782f06aa552562f9842ab414aa181a91.txt _public/
           cp -R assets/images/. _public/assets/images/
           touch _public/.nojekyll
       - uses: actions/configure-pages@v5
