@@ -1,7 +1,7 @@
 name: Collector integration QA
 on:
   push:
-    branches: [only-one/collector-integration-v1]
+    branches: [only-one/collector-consent-fix-v2]
 permissions:
   contents: read
 jobs:

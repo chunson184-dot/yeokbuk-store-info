@@ -25,6 +25,7 @@ const fs=require('node:fs');
  await page.evaluate(()=>{const a=document.querySelector('a[href^="tel:"]');a.addEventListener('click',e=>e.preventDefault());a.click();});
  await page.waitForTimeout(300);assert.equal(events.length,2);assert.equal(events[1].type,'call_click');assert.equal(events[1].session_id,events[0].session_id);
  await page.getByRole('button',{name:'분석 거부',exact:true}).click();
+ await panel.getByText('방문 분석 거부됨',{exact:true}).waitFor();
  await page.evaluate(()=>document.querySelector('a[href^="tel:"]').click());
  await page.waitForTimeout(300);assert.equal(events.length,2);
  await page.reload();await page.waitForTimeout(300);assert.equal(events.length,2);
