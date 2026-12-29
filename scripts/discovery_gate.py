@@ -145,7 +145,8 @@ def audit_local(repo=ROOT):
                     errors.append('ALTERED_OWNER_DISH_'+item['public_path'])
         sitemap = ET.fromstring((repo/'sitemap.xml').read_text(encoding='utf-8'))
         urls = [n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-        if urls != [CANONICAL]: errors.append('SITEMAP_URL_MISMATCH')
+        landing = [CANONICAL + slug + '.html' for slug in ('cheonggukjang','bulbaek','lunch','family','lunchbox','location')]
+        if urls != [CANONICAL] + landing: errors.append('SITEMAP_URL_MISMATCH')
         key_files = [p for p in repo.glob('*.txt') if re.fullmatch('[A-Za-z0-9-]{8,128}',p.stem)]
         if len(key_files)!=1 or key_files[0].read_text(encoding='utf-8').strip()!=key_files[0].stem:
             errors.append('INDEXNOW_PROOF_INVALID')

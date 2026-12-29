@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'cheonggukjang.html'
+      - 'bulbaek.html'
+      - 'lunch.html'
+      - 'family.html'
+      - 'lunchbox.html'
+      - 'location.html'
       - 'only-one-collector.js'
       - 'assets/images/**'
       - 'robots.txt'
@@ -59,10 +65,12 @@ jobs:
           PYQA
       - name: Validate six new menu photos, Instagram links and exact photo bytes
         run: python -m unittest -v test_only_one_real_menu_v7.py
+      - name: Validate expanded pages and existing regressions
+        run: python -m unittest discover -s tests -v
       - name: Prepare publishable files
         run: |
           mkdir -p _public/assets/images
-          cp index.html only-one-collector.js robots.txt sitemap.xml 3d598c12782f06aa552562f9842ab414aa181a91.txt _public/
+          cp index.html cheonggukjang.html bulbaek.html lunch.html family.html lunchbox.html location.html only-one-collector.js robots.txt sitemap.xml 3d598c12782f06aa552562f9842ab414aa181a91.txt _public/
           cp -R assets/images/. _public/assets/images/
           touch _public/.nojekyll
       - uses: actions/configure-pages@v5
