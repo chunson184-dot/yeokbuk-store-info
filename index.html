@@ -21,13 +21,13 @@ if(read()==='yes')start();
 document.addEventListener('DOMContentLoaded',function(){
  var p=document.createElement('section');p.setAttribute('aria-label','방문 분석 설정');
  p.style.cssText='padding:12px;text-align:center;font-size:13px';
- p.innerHTML='<p>선택적 방문 분석: 동의 시 Google Analytics로 방문 경로, 페이지 및 링크 클릭, 기기·쿠키 정보를 분석합니다. 동의 시 Cloudflare 수집 서버에도 방문 출처 분류, 무작위 페이지 세션 ID, 전화·지도·예약 링크 클릭 정보가 전송됩니다. 요청 IP는 남용 방지용 단기 해시 처리에 사용됩니다. 분석 정보는 Google 및 Cloudflare에 전송되며 방문 분석 설정에서 언제든 동의를 철회할 수 있습니다. 거부해도 매장 안내를 이용할 수 있습니다. <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a></p><button type="button">분석 동의</button> <button type="button">분석 거부</button>';
+ p.innerHTML='<p style="margin:0 0 8px">방문 통계 수집 안내 (선택 사항)</p><button type="button" style="padding:7px 14px;border:1px solid #bcb5aa;border-radius:6px;background:#fff;color:#333">허용</button> <button type="button" style="padding:7px 14px;border:1px solid #bcb5aa;border-radius:6px;background:#fff;color:#333">허용 안 함</button><details style="margin:8px auto;max-width:680px"><summary>자세히 보기</summary><p>선택적 방문 분석: 동의 시 Google Analytics로 방문 경로, 페이지 및 링크 클릭, 기기·쿠키 정보를 분석합니다. 동의 시 Cloudflare 수집 서버에도 방문 출처 분류, 무작위 페이지 세션 ID, 전화·지도·예약 링크 클릭 정보가 전송됩니다. 요청 IP는 남용 방지용 단기 해시 처리에 사용됩니다. 분석 정보는 Google 및 Cloudflare에 전송되며 방문 분석 설정에서 언제든 동의를 철회할 수 있습니다. 거부해도 매장 안내를 이용할 수 있습니다. <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a></p></details>';
  var b=p.querySelectorAll('button');b[0].onclick=function(){choose('yes');};b[1].onclick=function(){choose('no');};
  var status=document.createElement('p');status.setAttribute('aria-live','polite');p.appendChild(status);
  function render(){
   var v=read();status.textContent=v==='yes'?'방문 분석 동의됨':v==='no'?'방문 분석 거부됨':'방문 분석 선택';
   p.style.cssText='padding:12px;text-align:center;font-size:13px;background:#fff;color:#222;';
-  if(v!=='yes'&&v!=='no')p.style.cssText+='position:fixed;bottom:0;left:0;right:0;z-index:1000;box-shadow:0 -2px 12px #0002;max-height:40vh;overflow:auto;';
+
  }
  b[0].onclick=function(){choose('yes');render();};b[1].onclick=function(){choose('no');render();};
  document.body.appendChild(p);render();
