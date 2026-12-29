@@ -1,0 +1,43 @@
+name: Collector live one-time QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/collector-live-once.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -v
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const b=await chromium.launch();
+            try{
+              const p=await b.newPage();
+              const endpoint='https://only-one-collector.only-one-yeokbuk.workers.dev/e';
+              const requests=[];
+              p.on('request',r=>{if(r.url()===endpoint)requests.push(r)});
+              await p.route('https://www.googletagmanager.com/**',r=>r.fulfill({body:'',contentType:'text/javascript'}));
+              await p.goto('https://chunson184-dot.github.io/yeokbuk-store-info/?utm_source=only_one_qa&utm_campaign=test-live',{waitUntil:'domcontentloaded'});
+              await p.waitForTimeout(1000);
+              assert.equal(requests.length,0);
+              const response=p.waitForResponse(r=>r.url()===endpoint&&r.request().method()==='POST');
+              await p.getByRole('button',{name:'분석 동의',exact:true}).click();
+              const r=await response;
+              assert.equal(r.status(),204);
+              const data=JSON.parse(r.request().postData());
+              assert.equal(data.utm_campaign,'test');assert.equal(data.utm_source,'only_one_qa');
+              await p.getByRole('button',{name:'분석 거부',exact:true}).click();
+              await p.reload();await p.waitForTimeout(1000);
+              assert.equal(requests.length,1);
+              console.log('LIVE_QA_PASS: consent-gated synthetic arrival HTTP 204; D1 report readback not verified');
+            }finally{await b.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
