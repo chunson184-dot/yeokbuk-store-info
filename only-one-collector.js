@@ -7,7 +7,11 @@ export function start({site,endpoint,consented}){
  const utm=allowed.has(raw)?raw:raw?'other':'';
  let host='';try{host=new URL(document.referrer).hostname;}catch{}
  const hosts=new Set(['chatgpt.com','chat.openai.com','gemini.google.com','bard.google.com','claude.ai']);
- const base={site,session_id:crypto.randomUUID(),utm_source:utm,referrer_host:hosts.has(host)?host:host?'other':'',utm_campaign:/^(?:(?:test|qa)(?:[-_].*)?|ga4_transport_probe)$/i.test(q.get('utm_campaign')||'')?'test':'',consent:true};
+ const pages=['cheonggukjang','bulbaek','lunch','family','lunchbox','location'];
+ const pathname=location.pathname.replace(/^\/yeokbuk-store-info(?=\/|$)/,'').replace(/\/+$/,'');
+ const seg=pathname.replace(/^\//,'').replace(/\.html$/,'');
+ const page=pages.includes(seg)?seg:(!seg||seg==='index')?'home':'unknown';
+ const base={site,page,session_id:crypto.randomUUID(),utm_source:utm,referrer_host:hosts.has(host)?host:host?'other':'',utm_campaign:/^(?:(?:test|qa)(?:[-_].*)?|ga4_transport_probe)$/i.test(q.get('utm_campaign')||'')?'test':'',consent:true};
  let active=true;
  async function send(type){const body=JSON.stringify({...base,type,event_id:crypto.randomUUID()});for(let i=0;i<2;i++){if(!active||!consented())return false;try{const r=await fetch(endpoint,{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});if(r.ok)return true;if(r.status<500)return false;}catch{}}return false;}
  const arrival=send('arrival');
