@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'scripts/install_traffic_tag.py'
+      - 'tests/**'
       - 'cheonggukjang.html'
       - 'bulbaek.html'
       - 'lunch.html'
