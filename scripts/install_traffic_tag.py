@@ -22,8 +22,9 @@ function start(){
  gtag('config',mid,{allow_google_signals:false,allow_ad_personalization_signals:false});
  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+mid;document.head.appendChild(s);
 }
-function read(){try{return localStorage.getItem(key);}catch(e){return null;}}
-function choose(v){try{localStorage.setItem(key,v);}catch(e){} if(v==='yes'){start();}else{enabled=false;window['ga-disable-'+mid]=true;} document.dispatchEvent(new Event('oo-consent-change'));}
+var choice=null;
+function read(){if(choice!==null)return choice;try{return localStorage.getItem(key);}catch(e){return null;}}
+function choose(v){choice=v;try{localStorage.setItem(key,v);}catch(e){} if(v==='yes'){start();}else{enabled=false;window['ga-disable-'+mid]=true;} document.dispatchEvent(new CustomEvent('oo-consent-change',{detail:v}));}
 if(read()==='yes')start();
 document.addEventListener('DOMContentLoaded',function(){
  var p=document.createElement('section');p.setAttribute('aria-label','방문 분석 설정');
@@ -38,6 +39,7 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  b[0].onclick=function(){choose('yes');render();};b[1].onclick=function(){choose('no');render();};
  document.body.appendChild(p);render();
+ window.addEventListener('storage',function(e){if(e.key===key||e.key===null){choice=null;if(read()==='yes')start();else{enabled=false;window['ga-disable-'+mid]=true;}render();}});
 });
 document.addEventListener('click',function(e){
  if(!enabled||window['ga-disable-'+mid])return;
