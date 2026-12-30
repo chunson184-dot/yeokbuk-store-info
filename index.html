@@ -39,7 +39,7 @@ document.addEventListener('click',function(e){
  var u=new URL(a.href,location.href),n=null;
  if(u.protocol==='tel:')n='oo_phone_click';
  else if(['naver.me','place.naver.com','m.place.naver.com'].includes(u.hostname))n='oo_place_click';
- else if((u.hostname==='www.google.com'&&u.pathname.startsWith('/maps/dir'))||u.hostname==='map.naver.com')n='oo_directions_click';
+ else if((u.hostname==='www.google.com'&&(u.pathname.startsWith('/maps/dir')||u.pathname.startsWith('/maps/place/')))||u.hostname==='map.naver.com')n='oo_directions_click';
  if(n)gtag('event',n);
 });
 })();
