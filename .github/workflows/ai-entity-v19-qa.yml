@@ -1,0 +1,30 @@
+name: V19 identity QA
+on:
+  push:
+    branches: [only-one/ai-entity-v19]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          python - <<'PY'
+          import re,json,pathlib
+          root="https://chunson184-dot.github.io/yeokbuk-store-info/"
+          for name in ("index","cheonggukjang","bulbaek","lunch","family","lunchbox","location"):
+              s=pathlib.Path(name+".html").read_text()
+              docs=[json.loads(x) for x in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S)]
+              entities=[x if x.get("@type")=="Restaurant" else x.get("about") for x in docs]
+              e=next(x for x in entities if isinstance(x,dict) and x.get("@type")=="Restaurant")
+              assert e["@id"]==root+"#restaurant"
+              assert e["url"]==root
+              assert e["telephone"]=="+82-31-326-0018"
+              assert set(e["sameAs"])=={"https://naver.me/5YS2PoGa","https://www.instagram.com/grandmabuttumak_yeokbuk/","https://www.diningcode.com/profile.php?rid=TgUyugW035Bc","https://www.siksinhot.com/P/1842666"}
+              assert "grandmabuttumak.com" not in json.dumps(e)
+              print(name,"PASS")
+          PY
