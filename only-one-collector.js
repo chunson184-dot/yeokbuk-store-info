@@ -2,7 +2,7 @@
 export function start({site,endpoint,consented}){
  if(typeof consented!=='function'||!consented())return ()=>{};
  const q=new URLSearchParams(location.search);
- const allowed=new Set(['chatgpt','chatgpt.com','only_one_qa']);
+ const allowed=new Set(['chatgpt','chatgpt.com','gemini','gemini.google.com','claude','claude.ai','only_one_qa']);
  const raw=(q.get('utm_source')||'').toLowerCase();
  const utm=allowed.has(raw)?raw:raw?'other':'';
  let host='';try{host=new URL(document.referrer).hostname;}catch{}
