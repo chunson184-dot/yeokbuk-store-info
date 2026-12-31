@@ -64,7 +64,10 @@ class DiscoveryContractTests(unittest.TestCase):
             (repo/'data/store_information.json').write_text(json.dumps(data,ensure_ascii=False))
             key='abcd123456789012'
             (repo/(key+'.txt')).write_text(key)
-            sitemap=('''<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>%s</loc></url></urlset>''')%gate.CANONICAL
+            urls=[gate.CANONICAL]+[gate.CANONICAL+s+'.html' for s in ('cheonggukjang','bulbaek','lunch','family','lunchbox','location')]
+            def sitemap_xml(items):
+                return '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in items)+'</urlset>'
+            sitemap=sitemap_xml(urls)
             def response(url, **kw):
                 if url==gate.CANONICAL: body=self.sample().encode('utf8');mime='text/html'
                 elif url.endswith('/robots.txt'):return {'code':404,'body':b'', 'headers':{}, 'effective_url':url}
@@ -78,6 +81,10 @@ class DiscoveryContractTests(unittest.TestCase):
             self.assertEqual(result['status'],'PASS',result)
             self.assertEqual(result['checks']['host_root_robots']['status'],'PASS')
             self.assertEqual(result['checks']['images']['status'],'PASS')
+            for invalid in (urls[:1], urls[:-1], urls+[urls[-1]], urls[:-1]+['https://example.invalid/']):
+                sitemap=sitemap_xml(invalid)
+                with self.subTest(urls=invalid), patch.object(gate,'fetch',side_effect=response):
+                    self.assertEqual(gate.audit_live(repo)['checks']['sitemap']['status'],'FAIL')
 
     def test_local_current_repo_source_integrity_when_present(self):
         if (HERE/'data/store_information.json').exists():
