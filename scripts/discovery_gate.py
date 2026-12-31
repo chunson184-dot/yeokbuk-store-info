@@ -226,7 +226,7 @@ def audit_live(repo=ROOT):
             urls=[e.text for e in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         except ET.ParseError:
             urls=[]
-        results['sitemap'].update({'status':'PASS' if sitemap['code']==200 and urls==[CANONICAL] else 'FAIL','canonical_in_sitemap':CANONICAL in urls})
+        results['sitemap'].update({'status':'PASS' if sitemap['code']==200 and urls==[CANONICAL] + [CANONICAL + slug + '.html' for slug in ('cheonggukjang','bulbaek','lunch','family','lunchbox','location')] else 'FAIL','canonical_in_sitemap':CANONICAL in urls})
     facts=json.loads((repo/'data/store_information.json').read_text(encoding='utf8'))
     results['images']={'status':'PASS','checked':[]}
     photo_checks=list(facts['photo_slots'])
